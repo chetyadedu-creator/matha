@@ -1,0 +1,409 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     14214,        399]
+NotebookOptionsPosition[     12932,        372]
+NotebookOutlinePosition[     13330,        388]
+CellTagsIndexPosition[     13287,        385]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Trapezoidal", " ", "Rule"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"a", "=", 
+     RowBox[{"Input", "[", "\"\<Enter the left end point\>\"", "]"}]}], ";"}],
+    "\n", 
+   RowBox[{
+    RowBox[{"b", "=", 
+     RowBox[{"Input", "[", "\"\<Enter the right end point\>\"", "]"}]}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"n", "=", 
+     RowBox[{
+     "Input", "[", "\"\<Enter the number of sub intervals\>\"", "]"}]}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"h", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"b", "-", "a"}], ")"}], "/", "n"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"f", "[", "x_", "]"}], ":=", 
+     RowBox[{"Log", "[", "x", "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sumMid", "=", "0"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"For", "[", 
+     RowBox[{
+      RowBox[{"i", "=", "1"}], ",", 
+      RowBox[{"i", "<", "n"}], ",", 
+      RowBox[{"i", "++"}], ",", 
+      RowBox[{
+       RowBox[{"sumMid", "+=", 
+        RowBox[{"f", "[", 
+         RowBox[{"a", "+", 
+          RowBox[{"i", "*", "h"}]}], "]"}]}], ";"}]}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Tn", "=", 
+     RowBox[{"h", "*", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"f", "[", "a", "]"}], "+", 
+           RowBox[{"f", "[", "b", "]"}]}], ")"}], "/", "2"}], "+", "sumMid"}],
+        ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<For n = \>\"", ",", "n", 
+      ",", "\"\<, Trapezoidal estimate is: \>\"", ",", 
+      RowBox[{"N", "[", "Tn", "]"}]}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"trueValue", "=", 
+     RowBox[{"N", "[", 
+      RowBox[{"Integrate", "[", 
+       RowBox[{
+        RowBox[{"Log", "[", "x", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", "a", ",", "b"}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<True value is: \>\"", ",", "trueValue"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Absolute error is: \>\"", ",", 
+      RowBox[{"Abs", "[", 
+       RowBox[{"Tn", "-", "trueValue"}], "]"}]}], "]"}], ";"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{3.973255406503723*^9, 3.973255406503723*^9}},
+ CellLabel->"In[85]:=",ExpressionUUID->"a5d4a635-85b4-a94c-b335-8537e17d1cf5"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "SetDelayed", "write", 
+   "\"Tag \\!\\(\\*RowBox[{\\\"List\\\"}]\\) in \
+\\!\\(\\*RowBox[{RowBox[{\\\"{\\\", RowBox[{\\\"1.625`\\\", \\\",\\\", \
+\\\"5.875`\\\", \\\",\\\", \\\"31\\\", \\\",\\\", \\\"131\\\", \\\",\\\", \
+\\\"282.125`\\\", \\\",\\\", \\\"521\\\"}], \\\"}\\\"}], \\\"[\\\", \
+\\\"x_\\\", \\\"]\\\"}]\\) is Protected.\"", 2, 89, 10, 32904526144041082632, 
+   "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.973255412964739*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"61c66be5-681a-4740-89e4-1839b884c8de"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"For n = \"\>", "\[InvisibleSpace]", "$Canceled", 
+   "\[InvisibleSpace]", "\<\", Trapezoidal estimate is: \"\>", "\[InvisibleSpace]",
+    "0.`"}],
+  SequenceForm["For n = ", $Canceled, ", Trapezoidal estimate is: ", 0.],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.973255412964739*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"bc9b2dc4-fabc-3f43-bcd2-0ac39f9e2e29"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Integrate", "ilim", 
+   "\"Invalid integration variable or limit(s) in \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{RowBox[{\\\"{\\\", RowBox[{\\\"0.5`\\\", \\\",\\\", \\\"1.5`\\\", \
+\\\",\\\", \\\"3\\\", \\\",\\\", \\\"5\\\", \\\",\\\", \\\"6.5`\\\", \
+\\\",\\\", \\\"8\\\"}], \\\"}\\\"}], \\\",\\\", \\\"$Canceled\\\", \\\",\\\", \
+\\\"$Canceled\\\"}], \\\"}\\\"}]\\).\"", 2, 94, 11, 32904526144041082632, 
+   "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9732554129809303`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"643ad73d-fa72-bf42-afb4-4dbb70e96882"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "write", 
+   "\"Tag \\!\\(\\*RowBox[{\\\"List\\\"}]\\) in \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{\\\"0.5`\\\", \\\",\\\", \\\"1.5`\\\", \\\",\\\", \\\"3\\\", \
+\\\",\\\", \\\"5\\\", \\\",\\\", \\\"6.5`\\\", \\\",\\\", \\\"8\\\"}], \
+\\\"}\\\"}]\\) is Protected.\"", 2, 94, 12, 32904526144041082632, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9732554130641994`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"064fd6ae-7017-704f-aa06-102061707489"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "write", 
+   "\"Tag \\!\\(\\*RowBox[{\\\"List\\\"}]\\) in \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{\\\"0.5`\\\", \\\",\\\", \\\"1.5`\\\", \\\",\\\", \\\"3\\\", \
+\\\",\\\", \\\"5\\\", \\\",\\\", \\\"6.5`\\\", \\\",\\\", \\\"8\\\"}], \
+\\\"}\\\"}]\\) is Protected.\"", 2, 94, 13, 32904526144041082632, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9732554130641994`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"2cb0dfdb-a870-3840-9e9a-b27d2c41e358"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NIntegrate", "write", 
+   "\"Tag \\!\\(\\*RowBox[{\\\"List\\\"}]\\) in \\!\\(\\*RowBox[{\\\"{\\\", \
+RowBox[{\\\"0.5`\\\", \\\",\\\", \\\"1.5`\\\", \\\",\\\", \\\"3\\\", \
+\\\",\\\", \\\"5\\\", \\\",\\\", \\\"6.5`\\\", \\\",\\\", \\\"8\\\"}], \
+\\\"}\\\"}]\\) is Protected.\"", 2, 94, 14, 32904526144041082632, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9732554130641994`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"5b6df8c2-3a34-a749-8786-285c869b70e7"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "General", "stop", 
+   "\"Further output of \\!\\(\\*StyleBox[RowBox[{\\\"NIntegrate\\\", \
+\\\"::\\\", \\\"write\\\"}], \\\"MessageName\\\"]\\) will be suppressed \
+during this calculation.\"", 2, 94, 15, 32904526144041082632, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.973255413076025*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"35c25559-b625-f343-b5c1-957df16ca320"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"True value is: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{"-", "0.6931471805599453`"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], ",", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{"0.4054651081081644`", ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], ",", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{"Log", "[", "3", "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], ",", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{"Log", "[", "5", "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], ",", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{"1.8718021769015913`", ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], ",", 
+     RowBox[{"NIntegrate", "[", 
+      RowBox[{
+       RowBox[{"Log", "[", "8", "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+          "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+          "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}]}], 
+    "}"}]}],
+  SequenceForm["True value is: ", {
+    NIntegrate[-0.6931471805599453, {{
+      0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}], 
+    NIntegrate[
+    0.4054651081081644, {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}], 
+    NIntegrate[
+     Log[3], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}], 
+    NIntegrate[
+     Log[5], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}], 
+    NIntegrate[
+    1.8718021769015913`, {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}], 
+    NIntegrate[
+     Log[8], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]}],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.973255413076025*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"71c4ca60-3ec6-684c-b95e-a608bcab1ed7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Absolute error is: \"\>", "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{
+        RowBox[{"-", "0.6931471805599453`"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], "]"}],
+      ",", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{"0.4054651081081644`", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], "]"}],
+      ",", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{
+        RowBox[{"Log", "[", "3", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], "]"}],
+      ",", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{
+        RowBox[{"Log", "[", "5", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], "]"}],
+      ",", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{"1.8718021769015913`", ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], "]"}],
+      ",", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"NIntegrate", "[", 
+       RowBox[{
+        RowBox[{"Log", "[", "8", "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+           "0.5`", ",", "1.5`", ",", "3", ",", "5", ",", "6.5`", ",", "8"}], 
+           "}"}], ",", "$Canceled", ",", "$Canceled"}], "}"}]}], "]"}], 
+      "]"}]}], "}"}]}],
+  SequenceForm["Absolute error is: ", {
+    Abs[
+     NIntegrate[-0.6931471805599453, {{
+       0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]], 
+    Abs[
+     NIntegrate[
+     0.4054651081081644, {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]], 
+    Abs[
+     NIntegrate[
+      Log[3], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]], 
+    Abs[
+     NIntegrate[
+      Log[5], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]], 
+    Abs[
+     NIntegrate[
+     1.8718021769015913`, {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]], 
+    Abs[
+     NIntegrate[
+      Log[8], {{0.5, 1.5, 3, 5, 6.5, 8}, $Canceled, $Canceled}]]}],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.973255413076025*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"19f1bdee-4b10-ea4a-90bc-0ec7fe93d73f"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{571, 403},
+WindowMargins->{{189, Automatic}, {11, Automatic}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"33b1b7f8-b488-9a47-8488-43d99360b4e6"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 2465, 74, 313, "Input",ExpressionUUID->"a5d4a635-85b4-a94c-b335-8537e17d1cf5"],
+Cell[3044, 98, 616, 14, 26, "Message",ExpressionUUID->"61c66be5-681a-4740-89e4-1839b884c8de"],
+Cell[3663, 114, 446, 10, 22, "Print",ExpressionUUID->"bc9b2dc4-fabc-3f43-bcd2-0ac39f9e2e29"],
+Cell[4112, 126, 650, 14, 44, "Message",ExpressionUUID->"643ad73d-fa72-bf42-afb4-4dbb70e96882"],
+Cell[4765, 142, 555, 12, 26, "Message",ExpressionUUID->"064fd6ae-7017-704f-aa06-102061707489"],
+Cell[5323, 156, 555, 12, 26, "Message",ExpressionUUID->"2cb0dfdb-a870-3840-9e9a-b27d2c41e358"],
+Cell[5881, 170, 555, 12, 26, "Message",ExpressionUUID->"5b6df8c2-3a34-a749-8786-285c869b70e7"],
+Cell[6439, 184, 469, 11, 26, "Message",ExpressionUUID->"35c25559-b625-f343-b5c1-957df16ca320"],
+Cell[CellGroupData[{
+Cell[6933, 199, 2803, 75, 127, "Print",ExpressionUUID->"71c4ca60-3ec6-684c-b95e-a608bcab1ed7"],
+Cell[9739, 276, 3165, 92, 180, "Print",ExpressionUUID->"19f1bdee-4b10-ea4a-90bc-0ec7fe93d73f"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

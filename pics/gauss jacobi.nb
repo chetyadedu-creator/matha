@@ -1,0 +1,521 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     16362,        511]
+NotebookOptionsPosition[     15752,        491]
+NotebookOutlinePosition[     16147,        507]
+CellTagsIndexPosition[     16104,        504]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"GaussJacobi", "[", 
+     RowBox[{"A0_", ",", "b0_", ",", "x0_", ",", "maxiter_"}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"A", "=", 
+         RowBox[{"N", "[", "A0", "]"}]}], ",", 
+        RowBox[{"b", "=", 
+         RowBox[{"N", "[", "b0", "]"}]}], ",", 
+        RowBox[{"xk", "=", "x0"}], ",", "xk1", ",", "i", ",", "j", ",", 
+        RowBox[{"k", "=", "0"}], ",", "n", ",", "m", ",", "OutputDetails", ",",
+         "size"}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"size", "=", 
+        RowBox[{"Dimensions", "[", "A", "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"n", "=", 
+        RowBox[{"size", "[", 
+         RowBox[{"[", "1", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"m", "=", 
+        RowBox[{"size", "[", 
+         RowBox[{"[", "2", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"n", "!=", "m"}], ",", 
+         RowBox[{
+          RowBox[{
+          "Print", 
+           "[", "\"\<Not a square matrix, cannot proceed with Gauss-Jacobi \
+method\>\"", "]"}], ";", "\[IndentingNewLine]", 
+          RowBox[{"Return", "[", "]"}], ";"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"OutputDetails", "=", 
+        RowBox[{"{", "xk", "}"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"xk1", "=", 
+        RowBox[{"Table", "[", 
+         RowBox[{"0", ",", 
+          RowBox[{"{", "n", "}"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"While", "[", 
+        RowBox[{
+         RowBox[{"k", "<", "maxiter"}], ",", 
+         RowBox[{
+          RowBox[{"For", "[", 
+           RowBox[{
+            RowBox[{"i", "=", "1"}], ",", 
+            RowBox[{"i", "<=", "n"}], ",", 
+            RowBox[{"i", "++"}], ",", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"xk1", "[", 
+               RowBox[{"[", "i", "]"}], "]"}], "=", 
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"1", "/", 
+                 RowBox[{"A", "[", 
+                  RowBox[{"[", 
+                   RowBox[{"i", ",", "i"}], "]"}], "]"}]}], ")"}], "*", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"b", "[", 
+                  RowBox[{"[", "i", "]"}], "]"}], "-", 
+                 RowBox[{"Sum", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"A", "[", 
+                    RowBox[{"[", 
+                    RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+                    RowBox[{"xk", "[", 
+                    RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"j", ",", "1", ",", 
+                    RowBox[{"i", "-", "1"}]}], "}"}]}], "]"}], "-", 
+                 RowBox[{"Sum", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"A", "[", 
+                    RowBox[{"[", 
+                    RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+                    RowBox[{"xk", "[", 
+                    RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"j", ",", 
+                    RowBox[{"i", "+", "1"}], ",", "n"}], "}"}]}], "]"}]}], 
+                ")"}]}]}], ";"}]}], "]"}], ";", "\[IndentingNewLine]", 
+          RowBox[{"k", "++"}], ";", "\[IndentingNewLine]", 
+          RowBox[{"AppendTo", "[", 
+           RowBox[{"OutputDetails", ",", "xk1"}], "]"}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"xk", "=", "xk1"}], ";"}]}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"colHeading", "=", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"Subscript", "[", 
+           RowBox[{"x", ",", "s"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"s", ",", "1", ",", "n"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"NumberForm", "[", 
+         RowBox[{
+          RowBox[{"TableForm", "[", 
+           RowBox[{"OutputDetails", ",", 
+            RowBox[{"TableHeadings", "->", 
+             RowBox[{"{", 
+              RowBox[{"None", ",", "colHeading"}], "}"}]}]}], "]"}], ",", 
+          "6"}], "]"}], "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", 
+        RowBox[{"\"\<No. of iterations performed: \>\"", ",", "maxiter"}], 
+        "]"}], ";"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Define", " ", "matrix", " ", "A"}], ",", 
+    RowBox[{"vector", " ", "b"}], ",", 
+    RowBox[{"and", " ", "initial", " ", "guess", " ", "X0"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"A", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"5", ",", "1", ",", "2"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "3"}], ",", "9", ",", "4"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "2", ",", 
+       RowBox[{"-", "7"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"b", "=", 
+   RowBox[{"{", 
+    RowBox[{"10", ",", 
+     RowBox[{"-", "14"}], ",", 
+     RowBox[{"-", "33"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"X0", "=", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
+ RowBox[{"GaussJacobi", "[", 
+  RowBox[{"A", ",", "b", ",", "X0", ",", "15"}], "]"}], "\n"}], "Input",
+ CellChangeTimes->{{3.9732546512525826`*^9, 3.9732546512525826`*^9}},
+ CellLabel->"In[53]:=",ExpressionUUID->"02b64c71-31a0-8449-a65e-83b47fbe7ae5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ TagBox[
+  TagBox[
+   TagBox[GridBox[{
+      {
+       TagBox[
+        SubscriptBox["x", 
+         InterpretationBox[
+          StyleBox["\<\"1\"\>",
+           ShowStringCharacters->False],
+          1,
+          Editable->False]],
+        HoldForm], 
+       TagBox[
+        SubscriptBox["x", 
+         InterpretationBox[
+          StyleBox["\<\"2\"\>",
+           ShowStringCharacters->False],
+          2,
+          Editable->False]],
+        HoldForm], 
+       TagBox[
+        SubscriptBox["x", 
+         InterpretationBox[
+          StyleBox["\<\"3\"\>",
+           ShowStringCharacters->False],
+          3,
+          Editable->False]],
+        HoldForm]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0\"\>",
+         ShowStringCharacters->False],
+        0,
+        Editable->False], 
+       InterpretationBox[
+        StyleBox["\<\"0\"\>",
+         ShowStringCharacters->False],
+        0,
+        Editable->False], 
+       InterpretationBox[
+        StyleBox["\<\"0\"\>",
+         ShowStringCharacters->False],
+        0,
+        Editable->False]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"2.\"\>",
+         ShowStringCharacters->False],
+        2.,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-1.55556\"\>",
+         ShowStringCharacters->False],
+        -1.5555555555555554`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.71429\"\>",
+         ShowStringCharacters->False],
+        4.714285714285714,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.425397\"\>",
+         ShowStringCharacters->False],
+        0.42539682539682533`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.98413\"\>",
+         ShowStringCharacters->False],
+        -2.984126984126984,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.55556\"\>",
+         ShowStringCharacters->False],
+        4.555555555555555,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.774603\"\>",
+         ShowStringCharacters->False],
+        0.7746031746031747,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.43845\"\>",
+         ShowStringCharacters->False],
+        -3.438447971781305,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.92245\"\>",
+         ShowStringCharacters->False],
+        3.9224489795918362`,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.11871\"\>",
+         ShowStringCharacters->False],
+        1.1187100025195265`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.04067\"\>",
+         ShowStringCharacters->False],
+        -3.040665154950869,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.84253\"\>",
+         ShowStringCharacters->False],
+        3.842529604434366,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.07112\"\>",
+         ShowStringCharacters->False],
+        1.0711211892164276`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.89044\"\>",
+         ShowStringCharacters->False],
+        -2.8904431566865423`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.00534\"\>",
+         ShowStringCharacters->False],
+        4.005339956088256,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.975953\"\>",
+         ShowStringCharacters->False],
+        0.9759526489020062,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.97867\"\>",
+         ShowStringCharacters->False],
+        -2.9786662507448596`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.04146\"\>",
+         ShowStringCharacters->False],
+        4.041462125120478,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.979148\"\>",
+         ShowStringCharacters->False],
+        0.979148400100781,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.02644\"\>",
+         ShowStringCharacters->False],
+        -3.026443394863988,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.00266\"\>",
+         ShowStringCharacters->False],
+        4.002660021058897,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.00422\"\>",
+         ShowStringCharacters->False],
+        1.0042246705492388`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.00813\"\>",
+         ShowStringCharacters->False],
+        -3.0081327648814717`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.98947\"\>",
+         ShowStringCharacters->False],
+        3.989465944338972,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.00584\"\>",
+         ShowStringCharacters->False],
+        1.0058401752407056`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.99391\"\>",
+         ShowStringCharacters->False],
+        -2.9939099739675745`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.99828\"\>",
+         ShowStringCharacters->False],
+        3.9982798772551846`,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.99947\"\>",
+         ShowStringCharacters->False],
+        0.9994700438914411,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.99729\"\>",
+         ShowStringCharacters->False],
+        -2.9972887759220694`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.00257\"\>",
+         ShowStringCharacters->False],
+        4.002574318186507,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.998428\"\>",
+         ShowStringCharacters->False],
+        0.9984280279098109,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.00132\"\>",
+         ShowStringCharacters->False],
+        -3.0013207934524115`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.0007\"\>",
+         ShowStringCharacters->False],
+        4.000698927435329,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.999985\"\>",
+         ShowStringCharacters->False],
+        0.9999845877163506,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.00083\"\>",
+         ShowStringCharacters->False],
+        -3.0008346251124314`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.9994\"\>",
+         ShowStringCharacters->False],
+        3.9993980630007124`,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.00041\"\>",
+         ShowStringCharacters->False],
+        1.0004076998222013`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.99974\"\>",
+         ShowStringCharacters->False],
+        -2.999737609872644,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"3.99976\"\>",
+         ShowStringCharacters->False],
+        3.999759333927355,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"1.00004\"\>",
+         ShowStringCharacters->False],
+        1.0000437884035869`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-2.99976\"\>",
+         ShowStringCharacters->False],
+        -2.9997571373603127`,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.00013\"\>",
+         ShowStringCharacters->False],
+        4.000133211439558,
+        AutoDelete->True]},
+      {
+       InterpretationBox[
+        StyleBox["\<\"0.999898\"\>",
+         ShowStringCharacters->False],
+        0.9998981428962392,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"-3.00004\"\>",
+         ShowStringCharacters->False],
+        -3.000044608949719,
+        AutoDelete->True], 
+       InterpretationBox[
+        StyleBox["\<\"4.00008\"\>",
+         ShowStringCharacters->False],
+        4.000075644811852,
+        AutoDelete->True]}
+     },
+     GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+     GridBoxDividers->{
+      "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[2.0999999999999996`]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}],
+    {None, OutputFormsDump`HeadedColumns}],
+   Function[BoxForm`e$, 
+    TableForm[BoxForm`e$, TableHeadings -> {None, {
+        Subscript[$CellContext`x, 1], 
+        Subscript[$CellContext`x, 2], 
+        Subscript[$CellContext`x, 3]}}]]],
+  NumberForm[#, 6]& ]], "Print",
+ CellChangeTimes->{3.9732546527137146`*^9},
+ CellLabel->
+  "During evaluation of \
+In[53]:=",ExpressionUUID->"ca694dc4-1f2a-0c41-9220-c057e4204a08"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"No. of iterations performed: \"\>", "\[InvisibleSpace]", "15"}],
+  SequenceForm["No. of iterations performed: ", 15],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.9732546527296352`*^9},
+ CellLabel->
+  "During evaluation of \
+In[53]:=",ExpressionUUID->"ea6c5bc3-66c3-d841-85d4-f8c7b192574d"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{949, 472},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"524dfc16-574c-3c48-b7bf-a4158672ccd8"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 5648, 145, 484, "Input",ExpressionUUID->"02b64c71-31a0-8449-a65e-83b47fbe7ae5"],
+Cell[CellGroupData[{
+Cell[6249, 171, 9127, 306, 267, "Print",ExpressionUUID->"ca694dc4-1f2a-0c41-9220-c057e4204a08"],
+Cell[15379, 479, 345, 8, 22, "Print",ExpressionUUID->"ea6c5bc3-66c3-d841-85d4-f8c7b192574d"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
